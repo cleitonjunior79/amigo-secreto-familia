@@ -40,6 +40,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .aberta~.resultado{opacity:1;transform:none}
 .aviso{background:rgba(224,49,43,.18);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;color:var(--ink);text-align:start;margin-top:22px}
 .small{font-size:14px}
+.teste{background:var(--gold);color:#3a2a00;font-weight:800;border-radius:12px;padding:12px 14px;margin-bottom:16px}
 [hidden]{display:none!important}
 @media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 100px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -47,6 +48,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </head>
 <body>
 <main>
+  <div class="teste" id="faixa" hidden>MODO TESTE: cada abertura faz um sorteio novo e aleatório, só para conferir as regras. Não vale como resultado.</div>
   <section id="inicio">
     <div class="hero">
       <div>
@@ -76,6 +78,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="resultado" id="res"></div>
     <p id="legenda" hidden>é o seu amigo secreto. Guarde segredo!</p>
     <div class="aviso" id="anote" hidden>Anote ou tire um print agora: ao sair desta página o nome não aparece mais.</div>
+    <div class="row" id="denovo" hidden><button class="big" id="testar">Testar de novo</button></div>
   </section>
 
   <section id="feito" class="palco" hidden>
@@ -92,8 +95,11 @@ const SAL="24befa34a500c733bc2bb8d3";
 const K='amigo-secreto-2026-v2';
 const $=id=>document.getElementById(id);
 const mostrar=id=>{for(const s of ['inicio','confirma','sorteio','feito'])$(s).hidden=s!==id;scrollTo(0,0)};
-const ler=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
-const gravar=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+const TESTE=location.hash==='#teste';
+const ler=()=>{if(TESTE)return null;try{return localStorage.getItem(K)}catch(e){return null}};
+const gravar=v=>{if(TESTE)return;try{localStorage.setItem(K,v)}catch(e){}};
+const BLOCO=[0,0,1,2,2];
+function sorteioTeste(quem){const bl={};FAM.forEach((f,i)=>f.forEach(n=>bl[n]=BLOCO[i]));const P=FAM.flat();for(let t=0;t<1e6;t++){const r=[...P];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}const a={};P.forEach((p,i)=>a[p]=r[i]);if(P.every(p=>bl[p]!==bl[a[p]]&&a[a[p]]!==p))return a[quem]}return '?'}
 function chave(nome){let h=2166136261;const s=SAL+'|'+nome;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}const out=[];for(let i=0;i<64;i++){h^=h<<13;h^=h>>>17;h^=h<<5;out.push(h&255)}return out}
 function abrir(nome){const b=atob(D[nome]),k=chave(nome),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k[i%k.length];return new TextDecoder().decode(u)}
 let escolhido=null;
@@ -103,9 +109,11 @@ $('fams').addEventListener('click',e=>{const b=e.target.closest('.nome');if(!b)r
 $('nao').addEventListener('click',()=>mostrar('inicio'));
 $('sim').addEventListener('click',()=>{gravar(escolhido);$('ola').textContent=escolhido+', seu presente chegou';mostrar('sorteio')});
 let aberto=false;
-function abreCaixa(){if(aberto)return;aberto=true;const c=$('caixa');c.classList.add('treme');setTimeout(()=>{c.classList.remove('treme');$('res').textContent=abrir(escolhido);c.classList.add('aberta');$('dica').hidden=true;$('legenda').hidden=false;$('anote').hidden=false},1500)}
+function abreCaixa(){if(aberto)return;aberto=true;const c=$('caixa');c.classList.add('treme');setTimeout(()=>{c.classList.remove('treme');$('res').textContent=TESTE?sorteioTeste(escolhido):abrir(escolhido);if(TESTE){$('anote').hidden=true;$('denovo').hidden=false}c.classList.add('aberta');$('dica').hidden=true;$('legenda').hidden=false;$('anote').hidden=TESTE},1500)}
 $('caixa').addEventListener('click',abreCaixa);
 $('caixa').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abreCaixa()}});
+$('testar').addEventListener('click',()=>{aberto=false;$('caixa').classList.remove('aberta');$('res').textContent='';$('dica').hidden=false;$('legenda').hidden=true;$('denovo').hidden=true;mostrar('inicio')});
+if(TESTE)$('faixa').hidden=false;
 const ja=ler();
 if(ja){$('feitoTxt').textContent='O sorteio de '+ja+' já foi aberto aqui.';mostrar('feito')}
 }
