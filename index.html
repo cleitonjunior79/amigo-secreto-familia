@@ -90,13 +90,12 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <script>
 {
 const FAM=[["Roberta","Maria","Júnior"],["Francisca","Raimundinha"],["Lucas","Robson","Léo"],["Rômulo","Marina","Rafinha"],["Fausta","Lúcia"]];
-const D={"Roberta":"X9D4ww==","Maria":"MyB9+Rcq","Júnior":"SpNJ5I9H","Francisca":"j5oEjK12iw==","Raimundinha":"XNFma/U=","Lucas":"JsovTMM/YA==","Robson":"E8139F62","Léo":"23z7DlO5GSqrEhU=","Rômulo":"LA7UPNAB","Marina":"JtCNJlqL4A==","Rafinha":"EFv3JVg=","Fausta":"hdFiK0ryWg==","Lúcia":"B8iUehS5GCCh"};
-const SAL="9926f66c47419d3340a836d7";
-const K='amigo-secreto-2026-v3';
+const D={"Roberta":"SlUN7g==","Maria":"R2Vo51vu","Júnior":"iXrjm2k=","Francisca":"wF/tz/0sTA==","Raimundinha":"4WZ03kXFtw==","Lucas":"I5gqpGKJ","Robson":"KYQQTPwhjg==","Léo":"ZKVCs5ER","Rômulo":"mM1QXVM=","Marina":"YUulzr60JP1b5Io=","Rafinha":"XoiSBla1UA==","Fausta":"dud95K3d","Lúcia":"lGl3s+RX6hTs"};
+const SAL="e3192a619c562139ccf63728";
+const K='amigo-secreto-2026-final';
 const $=id=>document.getElementById(id);
 const mostrar=id=>{for(const s of ['inicio','confirma','sorteio','feito'])$(s).hidden=s!==id;scrollTo(0,0)};
-const TESTE=location.hash==='#teste';
-addEventListener('hashchange',()=>location.reload());
+const TESTE=false;
 const ler=()=>{if(TESTE)return null;try{return localStorage.getItem(K)}catch(e){return null}};
 const gravar=v=>{if(TESTE)return;try{localStorage.setItem(K,v)}catch(e){}};
 const BLOCO=[0,0,1,2,2];
