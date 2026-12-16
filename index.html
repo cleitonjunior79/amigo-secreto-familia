@@ -92,16 +92,16 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </main>
 <script>
 {
-const FAM=[["Roberta","Maria","Júnior"],["Francisca","Raimundinha"],["Lucas","Robson","Léo"],["Rômulo","Marina","Rafinha"],["Fausta","Lúcia"]];
-const D={"Roberta":"kEysXMZaRA==","Maria":"rjfH6H4=","Júnior":"lD3N1sKb","Francisca":"PktWmg==","Raimundinha":"FImUSQkt","Lucas":"lGyaPRce","Robson":"FqrAl4PiNA==","Léo":"jmU8PkCaLukRhzQ=","Rômulo":"+IsLhGGvRw==","Marina":"kMhTRqZXYw==","Rafinha":"UrfxVRGq","Fausta":"QYYP9eM=","Lúcia":"5lZiRV358Q9M"};
-const SAL="6e2ac4a143e7ccf5f5994a29";
-const K='amigo-secreto-2026-fb';
+const FAM=[["Roberta","Maria","Júnior"],["Francisca","Raimundinha"],["Lucas","Robson","Léo"],["Rômulo","Marina","Fausta"]];
+const D={"Roberta":"upr2nbeH","Maria":"/41D5Gc=","Júnior":"tp2dIlfm","Francisca":"d8dBOQ==","Raimundinha":"+vIPAJBu","Lucas":"5SuMVRpuCg==","Robson":"EIUZnh4=","Léo":"VUHYFDrv9CkNLGQ=","Rômulo":"UJqYWsODtg==","Marina":"C2lFKeFCLw==","Fausta":"fSyq/VDYlTzB"};
+const SAL="62f7136e1958ea3698025126";
+const K='amigo-secreto-2026-v5';
 const $=id=>document.getElementById(id);
 const mostrar=id=>{for(const s of ['inicio','confirma','sorteio','feito'])$(s).hidden=s!==id;scrollTo(0,0)};
 const TESTE=false;
 const ler=()=>{if(TESTE)return null;try{return localStorage.getItem(K)}catch(e){return null}};
 const gravar=v=>{if(TESTE)return;try{localStorage.setItem(K,v)}catch(e){}};
-const BLOCO=[0,0,1,2,2];
+const BLOCO=[0,0,1,2];
 function sorteioTeste(quem){const bl={};FAM.forEach((f,i)=>f.forEach(n=>bl[n]=BLOCO[i]));const P=FAM.flat();for(let t=0;t<1e6;t++){const r=[...P];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]]}const a={};P.forEach((p,i)=>a[p]=r[i]);if(P.every(p=>bl[p]!==bl[a[p]]&&a[a[p]]!==p))return a[quem]}return '?'}
 function chave(nome){let h=2166136261;const s=SAL+'|'+nome;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}const out=[];for(let i=0;i<64;i++){h^=h<<13;h^=h>>>17;h^=h<<5;out.push(h&255)}return out}
 function abrir(nome){const b=atob(D[nome]),k=chave(nome),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k[i%k.length];return new TextDecoder().decode(u)}
