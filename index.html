@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto da família</title>
+<meta name="claude:search" content="Página de sorteio de amigo secreto de Natal. Cada pessoa escolhe o próprio nome numa lista única, toca para abrir um presente e vê quem tirou, uma única vez. Visual natalino com caixa de presente animada em fundo verde-escuro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#0f3b2e,#0a2a20);--ink:#fff8ec;--soft:light-dark(#cfe3d6,#b9d2c3);--red:#e0312b;--gold:#f2c14e;--card:light-dark(#14503e,#0f3a2d);--line:rgba(255,255,255,.16)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1{font:400 clamp(34px,7vw,50px)/1.05 "Lilita One",Nunito,sans-serif;margin:8px 0 10px}
+h2{font:400 26px/1.1 "Lilita One",Nunito,sans-serif;margin:0 0 6px}
+p{margin:0 0 12px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:18px;align-items:center}
+.hero svg{width:100%;height:auto}
+.fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px;background:var(--card);border-radius:16px;padding:14px}
+.fams .nome{width:100%;font-size:18px;min-height:52px}
+.fam{background:var(--card);border-radius:16px;padding:14px}
+.fam h3{margin:0 0 10px;font-size:14px;font-weight:800;color:var(--gold)}
+.fam div{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.nome{background:var(--ink);color:#0f3b2e;font-weight:800}
+.nome:hover{background:var(--gold)}
+.big{background:var(--red);color:#fff;font-weight:800;font-size:19px;padding:12px 26px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.palco{text-align:center;padding-top:10px}
+.palco .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+#caixa{width:min(260px,70vw);margin:16px auto 0;display:block}
+#tampa{transition:transform .7s cubic-bezier(.3,1.6,.5,1);transform-origin:130px 110px}
+.aberta #tampa{transform:translate(0,-70px) rotate(-14deg)}
+.treme{animation:treme .5s ease-in-out 3}
+@keyframes treme{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.resultado{font:400 clamp(44px,11vw,72px)/1 "Lilita One",Nunito,sans-serif;color:var(--gold);margin:14px 0 6px;opacity:0;transform:scale(.6);transition:.5s .4s}
+.aberta~.resultado{opacity:1;transform:none}
+.aviso{background:rgba(224,49,43,.18);border-left:4px solid var(--red);border-radius:10px;padding:12px 14px;color:var(--ink);text-align:start;margin-top:22px}
+.small{font-size:14px}
+[hidden]{display:none!important}
+@media(max-width:520px){.hero{grid-template-columns:minmax(0,1fr) 100px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section id="inicio">
+    <div class="hero">
+      <div>
+        <h1>Amigo secreto da família</h1>
+        <p>Toque no <b>seu</b> nome para fazer o seu sorteio. Ninguém tira alguém da própria família, e o resultado só aparece uma vez.</p>
+      </div>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><rect x="14" y="50" width="92" height="62" rx="6" fill="#e0312b"/><rect x="8" y="34" width="104" height="22" rx="5" fill="#c4231e"/><rect x="52" y="34" width="16" height="78" fill="#f2c14e"/><path d="M60 34c-10-22-34-18-28-4 4 8 28 4 28 4zm0 0c10-22 34-18 28-4-4 8-28 4-28 4z" fill="#f2c14e"/></svg>
+    </div>
+    <div class="fams" id="fams"></div>
+    <p class="small" style="margin-top:20px">Escolha só o seu próprio nome. Se tocar no nome de outra pessoa, você vê o amigo secreto dela e estraga a surpresa.</p>
+  </section>
+
+  <section id="confirma" class="palco" hidden>
+    <h2 id="pergunta"></h2>
+    <p>Depois de abrir, o resultado não aparece de novo neste aparelho. Esteja num lugar onde ninguém esteja olhando a sua tela.</p>
+    <div class="row"><button class="big" id="sim">Sou eu, sortear</button><button class="ghost" id="nao">Não sou eu</button></div>
+  </section>
+
+  <section id="sorteio" class="palco" hidden>
+    <h2 id="ola"></h2>
+    <p id="dica">Toque no presente para abrir.</p>
+    <svg id="caixa" viewBox="0 0 260 260" role="button" tabindex="0" aria-label="Abrir o presente">
+      <rect x="40" y="120" width="180" height="120" rx="10" fill="#e0312b"/>
+      <rect x="118" y="120" width="24" height="120" fill="#f2c14e"/>
+      <g id="tampa"><rect x="28" y="90" width="204" height="38" rx="8" fill="#c4231e"/><rect x="118" y="90" width="24" height="38" fill="#f2c14e"/><path d="M130 90c-18-40-62-32-50-8 8 14 50 8 50 8zm0 0c18-40 62-32 50-8-8 14-50 8-50 8z" fill="#f2c14e"/></g>
+    </svg>
+    <div class="resultado" id="res"></div>
+    <p id="legenda" hidden>é o seu amigo secreto. Guarde segredo!</p>
+    <div class="aviso" id="anote" hidden>Anote ou tire um print agora: ao sair desta página o nome não aparece mais.</div>
+  </section>
+
+  <section id="feito" class="palco" hidden>
+    <h2>Este aparelho já fez o sorteio</h2>
+    <p id="feitoTxt"></p>
+    <p class="small">Para manter o sigilo, o resultado não é mostrado de novo. Se perdeu o nome, fale com quem organizou.</p>
+  </section>
+</main>
+<script>
+{
+const FAM=[["Roberta","Maria","Júnior"],["Francisca","Raimundinha"],["Lucas","Robson","Léo"],["Rômulo","Marina","Rafinha"],["Fausta","Lúcia"]];
+const D={"Roberta":"zoqp157jTw==","Maria":"lKxQIT5O","Júnior":"iFNAYhg7","Francisca":"kSh0eUCt","Raimundinha":"YLmaWf0=","Lucas":"3AJzdEuEng==","Robson":"Cgsa+Xzltg==","Léo":"10qrqRlZ","Rômulo":"lPhXp7E=","Marina":"oMaEwQ==","Rafinha":"MAhT1bv7Fbth","Fausta":"Oez3jJBQfeHJdvo=","Lúcia":"7anqh0o4Ww=="};
+const SAL="04a1331b63b48c24848dde38";
+const K='amigo-secreto-2026';
+const $=id=>document.getElementById(id);
+const mostrar=id=>{for(const s of ['inicio','confirma','sorteio','feito'])$(s).hidden=s!==id;scrollTo(0,0)};
+const ler=()=>{try{return localStorage.getItem(K)}catch(e){return null}};
+const gravar=v=>{try{localStorage.setItem(K,v)}catch(e){}};
+function chave(nome){let h=2166136261;const s=SAL+'|'+nome;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}const out=[];for(let i=0;i<64;i++){h^=h<<13;h^=h>>>17;h^=h<<5;out.push(h&255)}return out}
+function abrir(nome){const b=atob(D[nome]),k=chave(nome),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k[i%k.length];return new TextDecoder().decode(u)}
+let escolhido=null;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('fams').innerHTML=FAM.flat().sort((a,b)=>a.localeCompare(b,'pt')).map(n=>`<button class="nome" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+$('fams').addEventListener('click',e=>{const b=e.target.closest('.nome');if(!b)return;escolhido=b.dataset.n;$('pergunta').textContent='Você é '+escolhido+'?';mostrar('confirma')});
+$('nao').addEventListener('click',()=>mostrar('inicio'));
+$('sim').addEventListener('click',()=>{gravar(escolhido);$('ola').textContent=escolhido+', seu presente chegou';mostrar('sorteio')});
+let aberto=false;
+function abreCaixa(){if(aberto)return;aberto=true;const c=$('caixa');c.classList.add('treme');setTimeout(()=>{c.classList.remove('treme');$('res').textContent=abrir(escolhido);c.classList.add('aberta');$('dica').hidden=true;$('legenda').hidden=false;$('anote').hidden=false},1500)}
+$('caixa').addEventListener('click',abreCaixa);
+$('caixa').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abreCaixa()}});
+const ja=ler();
+if(ja){$('feitoTxt').textContent='O sorteio de '+ja+' já foi aberto aqui.';mostrar('feito')}
+}
+</script>
+</body>
+</html>
